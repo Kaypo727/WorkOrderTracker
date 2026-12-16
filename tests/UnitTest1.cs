@@ -1,4 +1,4 @@
-﻿namespace cli;
+﻿namespace tests;
 
 public class UnitTest1
 {
