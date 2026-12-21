@@ -25,7 +25,7 @@ public interface IRepository<T> where T : class
 
 public class WorkOrderRepository : IRepository<WorkOrder>
 {
-    private readonly List<WorkOrder> _workOrders = new();
+    private readonly List<WorkOrder> _workOrders = [];
 
 
     public WorkOrder Add(WorkOrder workOrder)
