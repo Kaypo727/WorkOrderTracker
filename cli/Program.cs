@@ -72,10 +72,11 @@ while (true)
         PrintOrders(query.GetByPriority(p));
     } else if(input == "4")
     {
-        var group = query.GroupByStatus();
-        foreach (var order in group)
+        var groups = query.GroupByStatus();
+        foreach (var group in groups)
         {
-            Console.WriteLine(order);
+            Console.WriteLine($"Status: {group.Key}");
+            PrintOrders(group);
         }
     } else if(input == "5")
     {
