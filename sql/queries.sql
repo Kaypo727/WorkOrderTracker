@@ -75,4 +75,30 @@ LEFT JOIN dbo.WorkOrders AS wo
 	AND wo.Status <> 'Complete'
 GROUP BY t.TechnicianName;
 
-SELECT
+SELECT c.CustomerID, c.CustomerName, MIN(wo.DueDate) AS earliest_due_date
+FROM dbo.WorkOrders AS wo
+INNER JOIN dbo.Customers AS c
+	ON wo.CustomerID = c.CustomerID
+WHERE wo.Status <> 'Complete'
+GROUP BY c.CustomerID, c.CustomerName;
+
+SELECT wo.OrderID, wo.Title, DATEDIFF(day, wo.CreatedAt, GETDATE()) AS days_since_creation
+FROM dbo.WorkOrders AS wo
+WHERE wo.Status <> 'Complete'
+ORDER BY days_since_creation DESC;
+
+SELECT t.TechnicianName, COUNT(DISTINCT wo.CustomerID) AS customer_count
+FROM dbo.Technicians AS t
+LEFT JOIN dbo.WorkOrders AS wo
+	ON wo.TechnicianID = t.TechnicianID
+GROUP BY t.TechnicianName;
+
+SELECT wo.CustomerID, wo.Title, wo.CreatedAt
+FROM dbo.WorkOrders AS wo
+INNER JOIN (
+	SELECT CustomerID, MAX(CreatedAt) AS most_recent_date
+	FROM dbo.WorkOrders
+	GROUP BY CustomerID
+) AS newest
+	ON wo.CustomerID = newest.CustomerID
+	AND wo.CreatedAt = newest.most_recent_date;
